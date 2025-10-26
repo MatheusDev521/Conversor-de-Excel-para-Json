@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel para JSON</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js')}}"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Conversor <span class="excel">EXCEL (.xlsx)</span> para <span class="json">.JSON</span></h1>
+
+    <!-- Formulário -->
+    <form method="POST" enctype="multipart/form-data">
+      <div id="icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/4726/4726040.png" alt="Arquivo Excel" title="Excel">
+        <img src="https://cdn-icons-png.flaticon.com/512/724/724927.png" alt="Setas" title="Conversão">
+        <img src="https://cdn-icons-png.flaticon.com/512/136/136525.png" alt="Arquivo JSON" title="JSON">
+      </div>
+        <!-- Botão de ajuda -->
+        <button type="button" id="helpBtn" class="help-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          Ajuda
+        </button>
+
+      <input type="file" name="arquivo" accept=".xlsx" required>
+      <button type="submit">Converter</button>
+    </form>
+  </div>
+
+  <!-- Modal de Ajuda -->
+  <div id="helpModal" class="help-modal">
+    <div class="help-content">
+      <div class="help-header">
+        <h3>Como usar o conversor</h3>
+        <button type="button" id="closeHelp" class="close-btn">&times;</button>
+      </div>
+
+      <div class="help-body">
+        <div class="help-step">
+          <span class="step-number">1</span>
+          <div class="step-content">
+            <h4>Prepare seu arquivo Excel</h4>
+            <p>Certifique-se de que seu arquivo está no formato <strong>.xlsx</strong> e contém os dados organizados em colunas.</p><br>
+            <p><strong style="color: red;">OBSERVAÇÃO:</strong> A <strong>primeira linha</strong> do Excel será usada como os <strong>nomes das chaves</strong> no JSON. Por exemplo:</p><br>
+            <img src="{{ url_for('static', filename='planilha.png') }}" alt="exemplo" style="width: 100%; max-width: 320px; border-radius: 8px;"><br><br>
+          <p><strong>Gera:</strong></p><br>
+            <img src="{{ url_for('static', filename='json.png') }}" alt="jsonExemplo" style="width: 100%; max-width: 320px; border-radius: 8px;">
+
+          </div>
+        </div>
+
+        <div class="help-step">
+          <span class="step-number">2</span>
+          <div class="step-content">
+            <h4>Selecione o arquivo</h4>
+            <p>Clique no campo de seleção e escolha seu arquivo Excel (.xlsx) do computador.</p>
+          </div>
+        </div>
+
+        <div class="help-step">
+          <span class="step-number">3</span>
+          <div class="step-content">
+            <h4>Converter</h4>
+            <p>Clique no botão <strong>"Converter"</strong> e aguarde. O download do arquivo JSON será iniciado automaticamente.</p>
+          </div>
+        </div>
+
+        <!-- Dicas -->
+        <div class="help-info">
+          <strong>💡 Dica:</strong> O arquivo JSON será salvo com o mesmo nome do Excel, mas com extensão <code>.json</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
